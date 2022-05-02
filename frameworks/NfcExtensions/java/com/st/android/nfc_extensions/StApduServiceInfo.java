@@ -976,7 +976,7 @@ public final class StApduServiceInfo implements Parcelable {
                 TAG,
                 "updateServiceCommitStatus(enter) - Description: "
                         + mDescription
-                        + ", InternalState: "
+                        + ", mServiceState: "
                         + mServiceState
                         + ", commitStatus: "
                         + commitStatus);
@@ -1006,7 +1006,7 @@ public final class StApduServiceInfo implements Parcelable {
             }
         }
 
-        Log.d(TAG, "updateServiceCommitStatus(exit) - InternalState: " + mServiceState);
+        Log.d(TAG, "updateServiceCommitStatus(exit) - mServiceState: " + mServiceState);
     }
 
     public static String serviceStateToString(int state) {

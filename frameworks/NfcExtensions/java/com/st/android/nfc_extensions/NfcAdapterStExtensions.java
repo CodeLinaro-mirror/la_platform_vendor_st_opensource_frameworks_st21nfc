@@ -23,7 +23,6 @@ import android.os.IBinder;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.util.Log;
-import com.st.android.nfc_dta_extensions.INfcAdapterStDtaExtensions;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -249,27 +248,6 @@ public final class NfcAdapterStExtensions {
     }
 
     /**
-     * Get the SW versions of the NFC stack.
-     *
-     * @return An object of the type {@link SwVersion}.
-     *     <p>This object contains information about the NFC stack used for the ST21NFCD chip.
-     */
-    public SwVersion getSWVersion() {
-        byte[] result = null;
-        try {
-            result = sInterface.getSWVersion();
-        } catch (RemoteException e) {
-            attemptDeadServiceRecovery(e);
-        }
-        if (result != null) {
-            SwVersion swVersion = new SwVersion(result, frameworkVersion, tagVersion);
-
-            return swVersion;
-        }
-        return null;
-    }
-
-    /**
      * This API performs a loopback on the HCI loopback gate over NCI:
      *
      * <p>240 fixed bytes are transmitted to the ST21NFCD chip on its HCI loopback gate. The
@@ -389,6 +367,7 @@ public final class NfcAdapterStExtensions {
         Log.i(TAG, "changeRfConfiguration() - techArray[0] = " + String.valueOf(techArray[0]));
         Log.i(TAG, "changeRfConfiguration() - techArray[1] = " + String.valueOf(techArray[1]));
         Log.i(TAG, "changeRfConfiguration() - techArray[2] = " + String.valueOf(techArray[2]));
+        Log.i(TAG, "changeRfConfiguration() - techArray[3] = " + String.valueOf(techArray[3]));
 
         try {
             sInterface.setRfConfiguration(modeBitmap, techArray);
@@ -1341,17 +1320,6 @@ public final class NfcAdapterStExtensions {
         return (!status);
     }
 
-    public INfcAdapterStDtaExtensions getNfcAdapterStDtaExtensionsInterface() {
-        Log.i(TAG, "getNfcAdapterStDtaExtensionsInterface()");
-        try {
-            return sInterface.getNfcAdapterStDtaExtensionsInterface();
-        } catch (RemoteException e) {
-            attemptDeadServiceRecovery(e);
-        }
-
-        return null;
-    }
-
     public INfcWalletAdapter getNfcWalletAdapterInterface() {
         Log.i(TAG, "getNfcWalletAdapterInterface()");
         try {
@@ -1430,6 +1398,24 @@ public final class NfcAdapterStExtensions {
         Log.i(TAG, "seteSeReaderMode(" + start + ")");
         try {
             sInterface.seteSeReaderMode(start);
+        } catch (RemoteException e) {
+            attemptDeadServiceRecovery(e);
+        }
+    }
+
+    public void registerNfcStackRestartCb(INfcStExtensionsRestartCb cb) {
+        Log.i(TAG, "registerNfcStackRestartCb()");
+        try {
+            sInterface.registerNfcStackRestartCb(cb);
+        } catch (RemoteException e) {
+            attemptDeadServiceRecovery(e);
+        }
+    }
+
+    public void unregisterNfcStackRestartCb() {
+        Log.i(TAG, "unregisterNfcStackRestartCb()");
+        try {
+            sInterface.unregisterNfcStackRestartCb();
         } catch (RemoteException e) {
             attemptDeadServiceRecovery(e);
         }
