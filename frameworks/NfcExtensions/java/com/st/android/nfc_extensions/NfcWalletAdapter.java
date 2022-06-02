@@ -264,4 +264,25 @@ public final class NfcWalletAdapter {
 
         return null;
     }
+
+    /* Readers polling loop spy support */
+    public boolean registerPollingLoopCallback(INfcWalletPollingLoopCallback cb) {
+        boolean result = false;
+        try {
+            result = sInterface.registerPollingLoopCallback(cb);
+        } catch (RemoteException e) {
+            attemptDeadServiceRecovery(e);
+        }
+        return result;
+    }
+
+    public boolean unregisterPollingLoopCallback() {
+        boolean result = false;
+        try {
+            result = sInterface.unregisterPollingLoopCallback();
+        } catch (RemoteException e) {
+            attemptDeadServiceRecovery(e);
+        }
+        return result;
+    }
 }

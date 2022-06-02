@@ -20,6 +20,7 @@ package com.st.android.nfc_extensions;
 
 import com.st.android.nfc_extensions.IIntfActivatedNtfCallback;
 import com.st.android.nfc_extensions.INfcWalletLogCallback;
+import com.st.android.nfc_extensions.INfcWalletPollingLoopCallback;
 import com.st.android.nfc_extensions.INfcWalletRawCallback;
 import com.st.android.nfc_extensions.INfceeActionNtfCallback;
 
@@ -98,6 +99,12 @@ interface INfcWalletAdapter
        - send the install or delete card APDU [8x E4] or [8x E6] (you can do this only for the last APDU if it is a sequence)
        - wait for SW 90 00.
        - call seteSEInCardSwitchingExt(false, 1);
+
+      Finally if CRS SET STATUS is used (opens or closes all the RF gates) the flow is:
+       - call seteSEInCardSwitchingExt(true, 3);
+       - send the SET STATUS command to the CRS to turn ON or OFF the contactless.
+       - wait for SW 90 00.
+       - call seteSEInCardSwitchingExt(false, 3);
        */
     boolean seteSEInCardSwitching(boolean inswitching);
 
@@ -138,4 +145,8 @@ interface INfcWalletAdapter
     /* Allow specify number of CRS updates in seteSEInCardSwitching
       -- see seteSEInCardSwitching comments above */
     boolean seteSEInCardSwitchingExt(boolean inswitching, int nbOp);
+
+    /* Readers polling loop spy support */
+    boolean registerPollingLoopCallback(INfcWalletPollingLoopCallback cb);
+    boolean unregisterPollingLoopCallback();
 }

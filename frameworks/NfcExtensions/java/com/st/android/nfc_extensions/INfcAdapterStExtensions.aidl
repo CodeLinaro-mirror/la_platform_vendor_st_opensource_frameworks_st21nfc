@@ -19,10 +19,10 @@
 package com.st.android.nfc_extensions;
 
 import com.st.android.nfc_extensions.ByteArray;
-import com.st.android.nfc_dta_extensions.INfcAdapterStDtaExtensions;
 import com.st.android.nfc_extensions.INfcSettingsAdapter;
 import com.st.android.nfc_extensions.INfcWalletAdapter;
 import com.st.android.nfc_extensions.INfcChargingAdapter;
+import com.st.android.nfc_extensions.INfcStExtensionsRestartCb;
 
 /**
   * {@hide}
@@ -31,8 +31,6 @@ interface INfcAdapterStExtensions {
 
     byte[] getFirmwareVersion();
     byte[] getHWVersion();
-
-    byte[] getSWVersion();
 
     int loopback();
 
@@ -80,8 +78,6 @@ interface INfcAdapterStExtensions {
     INfcWalletAdapter getNfcWalletAdapterInterface();
     boolean startNfcCharging( boolean switchon);
 
-    INfcAdapterStDtaExtensions getNfcAdapterStDtaExtensionsInterface();
-
     INfcSettingsAdapter getNfcSettingsAdapterInterface();
 
     void programHceParameters(boolean setConfig, byte bitFrameSdd, byte platformConfig,
@@ -92,4 +88,7 @@ interface INfcAdapterStExtensions {
     void seteSeReaderMode(boolean start);
 
     void sendPropSetConfigs(in int[] configSubSetIds, in int[] paramIds, in List<ByteArray> params);
+
+    void registerNfcStackRestartCb(INfcStExtensionsRestartCb cb);
+    void unregisterNfcStackRestartCb();
 }
