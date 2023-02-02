@@ -62,6 +62,8 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
    system/lib/android.hardware.nfc@1.0.so \
    system/lib/android.hardware.nfc@1.1.so \
    system/lib/android.hardware.nfc@1.2.so \
+   system/lib/android.hardware.nfc-V1-ndk.so \
    system/lib64/android.hardware.nfc@1.0.so \
    system/lib64/android.hardware.nfc@1.1.so \
    system/lib64/android.hardware.nfc@1.2.so \
+   system/lib64/android.hardware.nfc-V1-ndk.so \
