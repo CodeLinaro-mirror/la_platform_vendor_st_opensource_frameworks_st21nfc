@@ -56,6 +56,7 @@ public final class StAidGroup implements Parcelable {
     final List<String> aids;
     final String category;
     final String description;
+    private static final int MAX_NUM_AIDS = 256;
 
     public StAidGroup(List<String> aids, String category, String description) {
         if (DBG)
@@ -63,7 +64,7 @@ public final class StAidGroup implements Parcelable {
         if (aids == null || aids.size() == 0) {
             this.aids = new ArrayList<String>();
         } else {
-            if (aids.size() > AidGroup.MAX_NUM_AIDS) {
+            if (aids.size() > MAX_NUM_AIDS) {
                 throw new IllegalArgumentException("Too many AIDs in AID group.");
             }
             for (String aid : aids) {
