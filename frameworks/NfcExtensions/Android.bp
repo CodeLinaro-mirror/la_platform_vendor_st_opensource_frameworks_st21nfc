@@ -32,6 +32,12 @@ java_library {
     srcs: [
         "java/**/*.java",
         "java/**/I*.aidl",
+        ":framework-nfc-updatable-sources",
+    ],
+    // Temp hack until NFC APK can link against module_current.
+    libs: [
+      "framework-nfc.impl",
+      "unsupportedappusage",
     ],
 
 }
