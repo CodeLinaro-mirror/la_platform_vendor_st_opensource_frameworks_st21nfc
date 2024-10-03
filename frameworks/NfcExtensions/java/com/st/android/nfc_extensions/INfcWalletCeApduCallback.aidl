@@ -1,9 +1,11 @@
-/*
- *  Copyright (C) 2020 ST Microelectronics S.A.
+
+/******************************************************************************
+ *
+ * Copyright (C) 2018 ST Microelectronics S.A.
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
- *  You may obtain a copy of the License at:
+ *  You may obtain a copy of the License at
  *
  *  http://www.apache.org/licenses/LICENSE-2.0
  *
@@ -13,20 +15,10 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Provide extensions for the ST implementation of the NFC stack
- */
-
+ ******************************************************************************/
 package com.st.android.nfc_extensions;
 
-import com.st.android.nfc_extensions.INfcChargingDataCallback;
-
-/**
- * @hide
- */
-interface INfcChargingAdapter
+interface INfcWalletCeApduCallback
 {
-
-    /* NFC Charging logs support */
-    boolean registerStChargingDataCallback(INfcChargingDataCallback cb);
-    boolean unregisterStChargingDataCallback();
+    void onCeApduData(in byte[] data);
 }
